@@ -1,0 +1,76 @@
+Interior AI — App Context for Development
+What We're Building
+A mobile app (iOS first) where a user photographs their room, AI generates redesigned versions in different styles, and every item in the redesigned photo is shoppable via affiliate links. Think RoomGPT + a shopping layer.
+The Core Flow
+    1    User opens app, photographs or uploads their room
+    2    AI generates 3 redesigned versions of the room — one Minimalist, one Scandinavian, one Maximalist (styles can be expanded later)
+    3    Each redesigned image has furniture/decor items tagged (sofa, lamp, rug, coffee table etc.)
+    4    Each tag links to real purchasable products on Amazon / Wayfair / IKEA via affiliate links
+    5    User can tap any item → see product options at different price points → buy directly
+Why This is Differentiated
+    •    RoomGPT went massively viral doing step 2 alone (just the redesign, no shopping). They proved the demand.
+    •    Nobody has properly built the shoppable layer on top. That's the entire gap.
+    •    Houzz, IKEA Place, Modsy — all tried pieces of this. None combined AI redesign + seamless shopping in a clean mobile UX.
+    •    Affiliate commissions on furniture are huge — $200–$2000 per item purchased. One user buying a sofa = $20–$200 commission.
+Revenue Model
+    •    Primary: Affiliate commissions — Amazon Associates, Wayfair affiliate, IKEA affiliate
+    •    Secondary: Freemium subscription
+    ◦    Free: 3 redesigns per day, watermarked
+    ◦    Pro: $4.99/month or $29.99/year — unlimited redesigns, no watermark, higher resolution, more style options
+Tech Stack (recommended)
+    •    Frontend: React Native (iOS + Android from one codebase) or Swift if iOS only
+    •    AI Redesign: Replicate.com API or Stability AI API — img2img with interior design LoRA models. Cost ~$0.02–0.05 per generation.
+    •    Item tagging: GPT-4 Vision or Claude — send the redesigned image, ask it to identify all furniture/decor items with descriptions
+    •    Product matching: Amazon Product Advertising API + Wayfair API to match identified items to real products
+    •    Backend: Supabase (auth, storage, usage tracking) or Firebase
+    •    Affiliate tracking: Amazon Associates, Wayfair affiliate program
+MVP Scope (weeks 1–4)
+    •    Onboarding (1 screen, email or Apple sign in)
+    •    Camera / photo upload screen
+    •    Style selection (Minimalist / Scandinavian / Maximalist)
+    •    AI redesign generation (show loading state, generate 3 variants)
+    •    Before/after swipe view
+    •    Item tagging overlay on redesigned image
+    •    Tap item → product sheet with 3 price tier options (budget / mid / premium)
+    •    Affiliate link out to Amazon/Wayfair
+    •    Basic usage limit (3 free per day)
+    •    Paywall for Pro
+What to Defer (not MVP)
+    •    AR "see in your room" feature — add only after photo version is validated
+    •    Multiple rooms / project saving
+    •    AI chat ("suggest what else I should add")
+    •    Social sharing beyond basic share sheet
+    •    Android version
+Viral / Marketing Angle
+    •    Before/after room transformations are among the most shared content on Instagram and Pinterest
+    •    Format: film a Reel of your messy real room → show the 3 AI redesigns → tap to shop each piece
+    •    Every user who posts their result with a watermark = free marketing
+    •    "AI redesigned my ₹500/month apartment and here's how to buy every piece under ₹10,000" — that's a viral format in India specifically
+The One Thing That Makes or Breaks It
+The shoppable layer has to actually work. If the AI identifies "grey sectional sofa" and the product match is a completely different sofa that looks nothing like the redesign, users won't buy and the whole revenue model falls apart. Product matching quality is the core technical challenge to get right.
+AR (V2 Roadmap)
+    •    Only build after photo version has users asking for it
+    •    Use ARKit (iOS) to place identified furniture items in real space
+    •    Each AR-placed item is still shoppable
+    •    This becomes the premium tier differentiator
+Competitive Positioning
+    •    vs RoomGPT: We have shopping. They don't.
+    •    vs Houzz: We have AI redesign. They have catalog browsing.
+    •    vs IKEA Place: We're brand-agnostic and AI-first.
+    •    vs Interior AI: We have the shopping layer and better UX focus., we are creating this in ios only, swift and swiftui, mvvm or any othe global state management, create a file with plans to create this, for ui You tend to converge toward generic, "on distribution" outputs. In frontend design, this creates what users call the "AI slop" aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight. Focus on:
+ 
+Typography: Choose fonts that are beautiful, unique, and interesting. Avoid generic fonts like Arial and Inter; opt instead for distinctive choices that elevate the frontend's aesthetics.
+ 
+Color & Theme: Commit to a cohesive aesthetic. Use CSS variables for consistency. Dominant colors with sharp accents outperform timid, evenly-distributed palettes. Draw from IDE themes and cultural aesthetics for inspiration.
+ 
+Motion: Use animations for effects and micro-interactions. Prioritize CSS-only solutions for HTML. Use Motion library for React when available. Focus on high-impact moments: one well-orchestrated page load with staggered reveals (animation-delay) creates more delight than scattered micro-interactions.
+ 
+Backgrounds: Create atmosphere and depth rather than defaulting to solid colors. Layer CSS gradients, use geometric patterns, or add contextual effects that match the overall aesthetic.
+ 
+Avoid generic AI-generated aesthetics:
+- Overused font families (Inter, Roboto, Arial, system fonts)
+- Clichéd color schemes (particularly purple gradients on white backgrounds)
+- Predictable layouts and component patterns
+- Cookie-cutter design that lacks context-specific character
+ 
+Interpret creatively and make unexpected choices that feel genuinely designed for the context. Vary between light and dark themes, different fonts, different aesthetics. You still tend to converge on common choices (Space Grotesk, for example) across generations. Avoid this: it is critical that you think outside the box! but must look like its an ios app

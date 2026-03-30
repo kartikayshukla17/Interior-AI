@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Interior AI needs camera access to photograph your room for AI redesign.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Interior AI needs photo library access so you can choose a room photo to redesign.</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>com.interiorai.auth</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>interiorai</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>
