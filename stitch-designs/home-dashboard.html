@@ -1,0 +1,245 @@
+<html class="light" lang="en"><head></head><body class="bg-surface font-body text-on-surface antialiased">```html
+
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary": "#0057b8",
+              "surface-container-high": "#e8e8ea",
+              "inverse-on-surface": "#f0f0f2",
+              "surface-variant": "#e2e2e4",
+              "surface-bright": "#f9f9fb",
+              "background": "#f9f9fb",
+              "on-tertiary-container": "#f9f9ff",
+              "on-secondary-fixed-variant": "#474649",
+              "inverse-surface": "#2f3132",
+              "on-background": "#1a1c1d",
+              "on-secondary-fixed": "#1b1b1d",
+              "primary-fixed-dim": "#76d6d5",
+              "secondary-container": "#e2dfe1",
+              "on-tertiary-fixed": "#001a41",
+              "tertiary-container": "#006ee7",
+              "inverse-primary": "#76d6d5",
+              "surface-container": "#eeeef0",
+              "surface": "#f9f9fb",
+              "on-surface": "#1a1c1d",
+              "surface-container-highest": "#e2e2e4",
+              "on-tertiary": "#ffffff",
+              "on-primary": "#ffffff",
+              "on-error-container": "#93000a",
+              "primary-container": "#008080",
+              "on-primary-fixed-variant": "#004f4f",
+              "primary": "#006565",
+              "secondary": "#5f5e60",
+              "on-primary-fixed": "#002020",
+              "outline-variant": "#bdc9c8",
+              "on-secondary-container": "#636264",
+              "on-secondary": "#ffffff",
+              "secondary-fixed-dim": "#c8c6c8",
+              "tertiary-fixed-dim": "#adc6ff",
+              "secondary-fixed": "#e4e2e4",
+              "primary-fixed": "#93f2f2",
+              "on-error": "#ffffff",
+              "surface-container-low": "#f3f3f5",
+              "on-tertiary-fixed-variant": "#004493",
+              "on-surface-variant": "#3e4949",
+              "on-primary-container": "#e3fffe",
+              "surface-tint": "#006a6a",
+              "surface-dim": "#d9dadc",
+              "error-container": "#ffdad6",
+              "tertiary-fixed": "#d8e2ff",
+              "surface-container-lowest": "#ffffff",
+              "outline": "#6e7979",
+              "error": "#ba1a1a"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "manrope": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl flex justify-between items-center px-6 py-4 shadow-[0_20px_40px_-5px_rgba(26,28,29,0.05)]">
+<button class="p-2 text-teal-600 dark:text-teal-400 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 transition-colors active:scale-95 transition-transform duration-200 rounded-full">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="text-lg font-manrope font-black text-teal-700 dark:text-teal-500 tracking-tighter uppercase">THE SPATIAL ATELIER</h1>
+<div class="w-10 h-10 rounded-full overflow-hidden active:scale-95 transition-transform duration-200">
+<img class="w-full h-full object-cover" data-alt="User profile photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7hpP8QGni-8BPa7W7LGbVRJSFEOMeYeeurpKW76Jm4F81rrjjBjRTFBTWU8Sz6WseSYbpFgT147YgedG4iHrKkRCAKWgWgvjT11j3V42V27r4MC5us2CHVsbhV7uxdUpQI6gNlb_xP_7Y6cWzbZZCCwk-vc3AxoCaF4es4Wi-rcbd-W5oyzo5NaDcC4v3NgvtJkU6lzcBvknx1piOb_6LIekUY1xp1OYwyxboKGX8CMV6YrqNG6BLjEIb42bnPjjNcTOvP-i_yEs"/>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-screen-xl mx-auto space-y-12">
+<!-- Personalized Greeting -->
+<section class="space-y-1">
+<p class="font-label text-sm uppercase tracking-widest text-outline">Welcome back</p>
+<h2 class="font-headline text-4xl font-extrabold tracking-tight text-on-background">Good morning, Alex</h2>
+</section>
+<!-- Primary CTA: Scan New Room -->
+<section>
+<button class="w-full group relative overflow-hidden h-56 rounded-xl bg-gradient-to-br from-primary to-primary-container text-on-primary flex flex-col items-center justify-center gap-4 shadow-[0_20px_40px_rgba(0,101,101,0.15)] active:scale-[0.98] transition-all duration-300">
+<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 mix-blend-overlay"></div>
+<div class="z-10 bg-white/10 p-5 rounded-full backdrop-blur-md border border-white/20 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">view_in_ar</span>
+</div>
+<div class="z-10 text-center">
+<p class="font-headline text-2xl font-bold">Scan New Room</p>
+<p class="font-label text-sm opacity-80 mt-1">LiDAR-powered spatial capture</p>
+</div>
+</button>
+</section>
+<!-- Recent Projects: Horizontal Scroll -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="font-headline text-xl font-bold">Recent Projects</h3>
+<button class="text-primary font-semibold text-sm">See all</button>
+</div>
+<div class="flex gap-6 overflow-x-auto hide-scrollbar -mx-6 px-6 pb-4">
+<!-- Card 1 -->
+<div class="flex-shrink-0 w-72 rounded-lg overflow-hidden bg-surface-container-low shadow-sm relative group">
+<img class="w-full h-48 object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Modern minimalist living room render with teal accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCg-n93h4oCv12lUlw1tx2NORcBRs4AZJGS8gGxtSByK6DsvHGyPz3FKwsW6fG7eqcewAubUHXR0s8lHt3svKNP8b63nsw_dndRlYFRLvt_3GkScYAgszk2Y-rBM77MNgswYuRpWfFrxCazltPjfiNBnE5JXBIK1nk6L_OPUX1uSAd-08_cnmGFTf-FOFPq1ygHZnOE_F1csoKF-WghxE_21T-bTPFUg03SDsRCgeKVgh31YzhnGxRS8DshWGbSOuGf_7hS4v3DsXE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-4 glass-card m-3 rounded-lg border border-white/20 shadow-xl">
+<p class="font-headline font-bold text-on-surface">Living Room v.2</p>
+<p class="text-xs text-outline font-medium">Last edited 2h ago</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="flex-shrink-0 w-72 rounded-lg overflow-hidden bg-surface-container-low shadow-sm relative group">
+<img class="w-full h-48 object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Luxury bathroom with marble surfaces and spatial overlay" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvm4s2MRJ2DcZsZzY1QQtNsRcbWubF2S0qagwuilx5x1v6GoY8OWrh7KI5ii1-nYadee6vb2l6nR1ioRFN1ExYHhzIYszYmO58ThQ6n5QmJynixE1zKvhXClSLSVjT-7YuhpPTe44XHpJvJVmT3KiT5a6pB410T84BPtn2SKWWhGCW-DFvzGXbEcmSoaLBl0JQ9ozxjZZagx2Yo-YXHg39ht8XqDLtRwTD0FrfAruhyD4ZOn1oXPeDnOeMaHL8HeNgri-rBrl5jTg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-4 glass-card m-3 rounded-lg border border-white/20 shadow-xl">
+<p class="font-headline font-bold text-on-surface">Master Bath AR</p>
+<p class="text-xs text-outline font-medium">Last edited yesterday</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="flex-shrink-0 w-72 rounded-lg overflow-hidden bg-surface-container-low shadow-sm relative group">
+<img class="w-full h-48 object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Sophisticated home office with wooden textures and lighting simulation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwCopbE3WestoJzw0MRNIR_xGrBvsW2hqI0_HaYdUvT3d_eDggfPOR71Ynay7xPlBAR7g6gDQScAj1lhQpvQeRwPWU7iAQbgQVGk0scXYh0h5b44uRu9P4-2nFJHa35CHzj4r0X33ixsPsEMSM6N4KWoXsdAmJ080qyt2Pg-L-tA6pfVVfGmHfWiR5k3239iLDp9M4burdwnL_7tKdsM-AevQ1_rI-Aex0sLERI_LCPwmr3pJ5N5LdMmeENt6vPMfhacBUAfsbdfE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-4 glass-card m-3 rounded-lg border border-white/20 shadow-xl">
+<p class="font-headline font-bold text-on-surface">The Creative Studio</p>
+<p class="text-xs text-outline font-medium">3 days ago</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Inspiration: AI Bento Grid -->
+<section class="space-y-6">
+<div class="flex flex-col gap-1">
+<h3 class="font-headline text-xl font-bold">Inspiration for You</h3>
+<p class="text-sm text-outline">Curated by Atelier AI based on your scans</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="col-span-2 h-64 rounded-lg overflow-hidden relative group">
+<img class="w-full h-full object-cover" data-alt="Scandinavian interior with warm lighting and organic shapes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN_5V4CjI--canucdteFFWTsTXPYPuQtFXdvDLH1RgMAvSz8PHpPy4wbvqZ2e_lRGqEwD-zht7AA3OBWUPAunXrBhSzY-Bp4A77t9ItNtjCO-yMNYMv_qKvBg9qrI--efxhpr-ueciZXEy2JhBXUZpMpSVydI2zF6hX_MaAMZmPPPurgMoQd6On1EktdtRseI4Iul1FkynfYxRqfTo5m2gnGBSsgst9U4zuvvQ8u0W-PkCRvT214OtQmVDChLeL90BwfgL-W9k4UM"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors"></div>
+<div class="absolute top-4 left-4">
+<span class="bg-primary/90 text-on-primary px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase">Trend: Bio-Minimalism</span>
+</div>
+<div class="absolute bottom-6 left-6 right-6">
+<p class="font-headline text-white text-2xl font-bold leading-tight">Bringing the outside in with curated organics</p>
+</div>
+</div>
+<div class="aspect-square rounded-lg overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Brutalist living room with concrete textures and soft fabrics" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0X-NvUNGNG-rFS3d-Fh_pqoU89ywmiwrmudrWsEA5Wl1FToz0hElpUnIX3I0FPo_VzsD87P8N7Mcl_1OFzQ4nx7vpsw5h_W7ZYABr_cGKhx0KQwah04q11Pv_xfxToip2Noe5L6_xi0F3tpYyYxgB4dEDksNU-ngRK1Oluu-3r6KEWkD7EZAh92ao0BLP-6QbTVhZU0go_7IYK2xLTxI0AXIEZc5m4ENiX2MkaCkzBRx9Gl3NAil3P0_u9ngiDdeWkqUpdaGlUQA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+<p class="absolute bottom-3 left-3 text-white font-semibold text-sm">Industrial Loft</p>
+</div>
+<div class="aspect-square rounded-lg overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Japandi bedroom with sliding doors and natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAylUVm0iN4reFFXm9UnV_2w3pJhA53-0LoJTv98hOU2YKbTDVxDOCHWyAvfWAxxYN07sqZBuin7vgLJ2eLOHFH_2uOMIgjI-TwKjTquzNwRiG4xKi01DoPVRrZfn8awEqdTzN8pqO3lr7DOCLXRTdNRMymyNb6WnRnPnfanYysGBBomIelaKLuJAGQqL5tT2LFoSk8n0_AL3pUGCED4rvPlow7kywgITfrzHYT0fWKKu-jMuM63-hd33yx0hp71Bb40lVx324Mo2g"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+<p class="absolute bottom-3 left-3 text-white font-semibold text-sm">Japandi Zenith</p>
+</div>
+</div>
+</section>
+<!-- Saved Designs: Grid -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="font-headline text-xl font-bold">Saved Designs</h3>
+<button class="p-2 bg-surface-container rounded-full text-on-surface-variant active:scale-90 transition-transform">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<div class="bg-surface-container-low p-4 rounded-lg flex items-center gap-4 group active:scale-[0.98] transition-all">
+<div class="w-16 h-16 rounded-md overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Kitchen layout preview" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVAJYowpXcn1vzR-0xPCOBuaQzOy5X5dQA2wzVfeAbuS1x4XybENVpj2cdARASFr1R1-VOkuOYvZkERMSG2adym7L4whPu36EztSL61vRk5lGBImArA4ukErUar_kaObzSxezE-ouhMVpaN6yPd7-fRkI4ai5ep8djNMVUyhiSQrFe_ktbNAflBiZRJebAOTwT68zU9tQxz0zyPNF6o2om1lgpv7uBGcEOYutsMd1sVnP94PI-fpiVRKGXAvPlnAwm7F-Swkyghpg"/>
+</div>
+<div class="flex-grow">
+<h4 class="font-headline font-bold text-on-surface">Gourmet Kitchen 2024</h4>
+<p class="text-xs text-outline uppercase tracking-wider">12 Items • Shared with Interior Design Team</p>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg flex items-center gap-4 group active:scale-[0.98] transition-all">
+<div class="w-16 h-16 rounded-md overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Nursery room concept" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQ41x-4bvN3qPFUQJ_WvuRGx4Gd2XV3Yu56__S7RQhlVpuEihm3t0stDyGkpGgwM5yWLLB1Wc7KkRFoKGl0Y36UQkmWZVKLMbjP3NMmPj672qH9dyQ366f8BAppRmHVeeLeqQIDekj5zAxsjDAByeaondApD7npU0Uv7nSuMHQkrC7FoqnfLozP538oi-aVFnyhvd8OH6eUe2WsQP4jyQYkBFrRfY5nFtaDjkzQ_ZyNL0cB2g1hOuW_NSQrZS7YR8V4vY93vZTy2A"/>
+</div>
+<div class="flex-grow">
+<h4 class="font-headline font-bold text-on-surface">The Blue Nursery</h4>
+<p class="text-xs text-outline uppercase tracking-wider">8 Items • Private Project</p>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-end px-4 pb-6 pt-2 bg-white/70 dark:bg-slate-900/80 backdrop-blur-2xl rounded-t-[3rem] border-t-[0.5px] border-white/20 shadow-[0_-10px_40px_rgba(0,0,0,0.04)]">
+<a class="flex flex-col items-center justify-center bg-gradient-to-br from-teal-600 to-teal-500 text-white rounded-full p-3 shadow-lg scale-110 -translate-y-2 active:scale-90 transition-all cubic-bezier(0.34,1.56,0.64,1)" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home_app_fill</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-widest mt-1">Studio</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-teal-500 dark:hover:text-teal-300 active:scale-90 transition-all cubic-bezier(0.34,1.56,0.64,1)" href="#">
+<span class="material-symbols-outlined">vibration</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-widest mt-1">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-teal-500 dark:hover:text-teal-300 active:scale-90 transition-all cubic-bezier(0.34,1.56,0.64,1)" href="#">
+<span class="material-symbols-outlined">view_in_ar</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-widest mt-1">AR View</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-teal-500 dark:hover:text-teal-300 active:scale-90 transition-all cubic-bezier(0.34,1.56,0.64,1)" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-widest mt-1">Catalog</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-teal-500 dark:hover:text-teal-300 active:scale-90 transition-all cubic-bezier(0.34,1.56,0.64,1)" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-widest mt-1">Profile</span>
+</a>
+</nav>
+```</body></html>

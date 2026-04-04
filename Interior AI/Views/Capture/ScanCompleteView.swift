@@ -6,6 +6,10 @@ struct ScanCompleteView: View {
     let vm: ARScanViewModel
     @Environment(AppRouter.self) private var router
     @Environment(AppState.self) private var appState
+    @Environment(AppEnvironment.self) private var env
+
+    @State private var showPaywall = false
+    @State private var isSaving = false
 
     var body: some View {
         ZStack {
@@ -47,6 +51,11 @@ struct ScanCompleteView: View {
                     VStack(spacing: Spacing.sm) {
                         Button {
                             UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                            let isPro = appState.currentUser?.isPro ?? false
+                            guard isPro || env.usageLimiter.canGenerate else {
+                                showPaywall = true
+                                return
+                            }
                             // Relay captured frame to CaptureView via AppState, then switch to Studio
                             appState.pendingCapturedImage = capturedImage
                             vm.stopSession()
@@ -69,12 +78,21 @@ struct ScanCompleteView: View {
 
                         Button {
                             UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                            vm.cancelScan()
+                            Task { await saveToLibrary() }
                         } label: {
-                            Text("Save to Library")
-                                .font(.labelFont(15))
-                                .foregroundStyle(.textSecondary)
+                            HStack(spacing: 6) {
+                                if isSaving {
+                                    ProgressView()
+                                        .progressViewStyle(.circular)
+                                        .tint(.textSecondary)
+                                        .scaleEffect(0.75)
+                                }
+                                Text(isSaving ? "Saving…" : "Save to Library")
+                                    .font(.labelFont(15))
+                                    .foregroundStyle(.textSecondary)
+                            }
                         }
+                        .disabled(isSaving)
                     }
                     .padding(.horizontal, 20)
 
@@ -83,6 +101,42 @@ struct ScanCompleteView: View {
             }
         }
         .ignoresSafeArea()
+        .fullScreenCover(isPresented: $showPaywall) {
+            PaywallView()
+        }
+    }
+
+    // MARK: - Save to Library
+
+    private func saveToLibrary() async {
+        guard let userId = appState.currentUser?.id else {
+            appState.showToast("Sign in to save rooms to your library", isError: true)
+            return
+        }
+        guard let image = capturedImage,
+              let imageData = ImageProcessor.prepare(image: image) else {
+            appState.showToast("Could not save — image unavailable", isError: true)
+            return
+        }
+
+        isSaving = true
+        defer { isSaving = false }
+
+        do {
+            let imageURL = try await env.supabaseService.uploadRoomImage(imageData, userId: userId)
+            let room = Room(
+                id: UUID(),
+                userId: userId,
+                originalImageURL: imageURL,
+                capturedAt: Date(),
+                variants: []
+            )
+            try await env.supabaseService.saveRoom(room)
+            appState.showToast("Room saved to library")
+            vm.cancelScan()
+        } catch {
+            appState.showToast("Failed to save room. Please try again.", isError: true)
+        }
     }
 
     // MARK: - Metrics card
@@ -111,6 +165,26 @@ struct ScanCompleteView: View {
                         .fill(qualityColor)
                         .frame(width: 10, height: 10)
                     Text("\(summary.qualityLabel)  \(summary.qualityScore)%")
+                        .font(.labelFont(14))
+                        .foregroundStyle(.textPrimary)
+                }
+            }
+            .padding(.horizontal, Spacing.md)
+            .padding(.vertical, 14)
+
+            divider
+
+            // Lighting condition row
+            HStack {
+                Text("Lighting at Scan")
+                    .font(.captionFont(14))
+                    .foregroundStyle(.textSecondary)
+                Spacer()
+                HStack(spacing: 6) {
+                    Image(systemName: summary.lightingCondition.sfSymbol)
+                        .font(.system(size: 12))
+                        .foregroundStyle(lightingColor)
+                    Text(summary.lightingCondition.label)
                         .font(.labelFont(14))
                         .foregroundStyle(.textPrimary)
                 }
@@ -147,6 +221,14 @@ struct ScanCompleteView: View {
         case 90...100: return Color.success
         case 75..<90:  return Color.accent
         default:       return Color.accentSecondary
+        }
+    }
+
+    private var lightingColor: Color {
+        switch summary.lightingCondition {
+        case .daylight: return Color.success
+        case .evening:  return Color.accent
+        case .night:    return Color(hex: "#7B68EE")
         }
     }
 }

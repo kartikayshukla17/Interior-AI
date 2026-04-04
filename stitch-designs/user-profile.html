@@ -1,0 +1,287 @@
+<html class="light" lang="en"><head></head><body class="bg-surface text-on-surface font-body min-h-screen pb-32">```html
+
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-highest": "#e2e2e4",
+              "primary-container": "#008080",
+              "on-primary-fixed-variant": "#004f4f",
+              "on-surface-variant": "#3e4949",
+              "on-surface": "#1a1c1d",
+              "on-primary-fixed": "#002020",
+              "on-error-container": "#93000a",
+              "on-error": "#ffffff",
+              "on-primary-container": "#e3fffe",
+              "surface-bright": "#f9f9fb",
+              "outline": "#6e7979",
+              "secondary-fixed-dim": "#c8c6c8",
+              "secondary": "#5f5e60",
+              "inverse-surface": "#2f3132",
+              "surface-tint": "#006a6a",
+              "on-background": "#1a1c1d",
+              "on-secondary-fixed": "#1b1b1d",
+              "surface-variant": "#e2e2e4",
+              "inverse-on-surface": "#f0f0f2",
+              "secondary-fixed": "#e4e2e4",
+              "primary": "#006565",
+              "on-secondary": "#ffffff",
+              "inverse-primary": "#76d6d5",
+              "on-primary": "#ffffff",
+              "surface-container-high": "#e8e8ea",
+              "surface": "#f9f9fb",
+              "primary-fixed-dim": "#76d6d5",
+              "on-tertiary-fixed-variant": "#004493",
+              "on-tertiary": "#ffffff",
+              "tertiary-container": "#006ee7",
+              "tertiary": "#0057b8",
+              "surface-container": "#eeeef0",
+              "error": "#ba1a1a",
+              "on-secondary-fixed-variant": "#474649",
+              "tertiary-fixed-dim": "#adc6ff",
+              "secondary-container": "#e2dfe1",
+              "error-container": "#ffdad6",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-low": "#f3f3f5",
+              "on-tertiary-fixed": "#001a41",
+              "primary-fixed": "#93f2f2",
+              "surface-dim": "#d9dadc",
+              "on-secondary-container": "#636264",
+              "background": "#f9f9fb",
+              "on-tertiary-container": "#f9f9ff",
+              "outline-variant": "#bdc9c8",
+              "tertiary-fixed": "#d8e2ff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "manrope": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<!-- Top App Bar - Consistent with COMPONENTS_27 -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl shadow-[0_20px_40px_-5px_rgba(26,28,29,0.05)]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-teal-600 dark:text-teal-400 cursor-pointer active:scale-95 transition-transform duration-200" data-icon="menu">menu</span>
+<h1 class="text-lg font-black tracking-tighter text-teal-700 dark:text-teal-500 font-manrope">The Spatial Atelier</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/10 active:scale-95 transition-transform duration-200">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="Executive professional portrait of Alexander Voss" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy3wBeuQY76Itvrg8oQ5plYaNo6oOC55jGzSj6U_ClTokxhJ5Fs7qpge7MaLnDXiPGQOkXxWb_vybv-N_TqTaOEW8R3kezCLQfg72prHK7oZFZe2pgEX5dxCIJppGZ6o9Qg4LnmPJIWM5GEhsXHc-XpPPcF1ssj0xI6i-_ysBIdWbeRkVc0dZyElSW-Oa9bjU0guuhhxekN3Xwdkix84aldw6gN1xz_6qKZrKyGrg2XeWnhHHshluizcojGO7aEwqhCHQzy-2eT6w"/>
+</div>
+</header>
+<main class="pt-24 px-6 md:max-w-4xl md:mx-auto">
+<!-- Profile Header Section -->
+<section class="mt-8 mb-12 flex flex-col items-center md:items-start md:flex-row md:gap-10">
+<div class="relative mb-6 md:mb-0">
+<div class="w-32 h-32 rounded-xl overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="Executive professional portrait of Alexander Voss" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCs_ta-Q_wgAAfL69H5NPxAJ5jOdMrTdtifiTkRrVXB-yudt54Mrm4RnQ_KlYtMLWE_z7L8G3mJFCy5CEW87q5r9L8fo42ATm_DFlDgLEtbKxKq0edlJ3huvXyByBUkJTUTOKBq9et2IbjbWhgPQN6mLVSOG7s22AEZSA6kqa668xAl4b0k9bI9YaEo4G9UvnzckSSXC9b5InaHq0dUIoDX0BS-_F-jRwbiMsJe59CzIqJ9jhySoib7FSwHh2an34MIqR7bPekcaqI"/>
+</div>
+<div class="absolute -bottom-3 -right-3 bg-primary-container text-on-primary-container px-4 py-1.5 rounded-full text-[10px] font-bold tracking-widest uppercase shadow-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="workspace_premium" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+                    PREMIUM
+                </div>
+</div>
+<div class="text-center md:text-left pt-2">
+<h2 class="font-headline text-3xl font-extrabold tracking-tight text-on-surface mb-1">Alexander Voss</h2>
+<p class="text-secondary font-medium mb-4">Pro Curator • Senior Architectural Director</p>
+<div class="flex flex-wrap justify-center md:justify-start gap-2">
+<span class="bg-surface-container-high text-on-surface-variant px-4 py-1 rounded-full text-xs font-semibold">London, UK</span>
+<span class="bg-surface-container-high text-on-surface-variant px-4 py-1 rounded-full text-xs font-semibold">Tier 1 Elite</span>
+</div>
+</div>
+</section>
+<!-- Main Content Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Curation Preferences Card -->
+<div class="bg-surface-container-low p-8 rounded-xl flex flex-col gap-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="palette">palette</span>
+<h3 class="font-headline font-bold text-lg">Curation Preferences</h3>
+</div>
+<div class="space-y-6">
+<div>
+<p class="text-[10px] uppercase tracking-widest text-secondary font-bold mb-2">Primary Style</p>
+<div class="flex items-center justify-between bg-surface-container-lowest p-4 rounded-lg">
+<span class="font-medium">Minimalist</span>
+<span class="material-symbols-outlined text-outline-variant text-sm" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-widest text-secondary font-bold mb-2">Project Budget</p>
+<div class="flex items-center justify-between bg-surface-container-lowest p-4 rounded-lg border-l-4 border-primary-container">
+<span class="font-medium">Premium Tier</span>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="info">info</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Spatial Units & Display -->
+<div class="bg-surface-container-low p-8 rounded-xl flex flex-col gap-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="straighten">straighten</span>
+<h3 class="font-headline font-bold text-lg">Spatial Units</h3>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg">
+<div class="flex flex-col">
+<span class="font-bold text-sm">Measurement System</span>
+<span class="text-xs text-secondary">Used for all AR renders</span>
+</div>
+<div class="bg-primary/5 text-primary px-3 py-1 rounded-md text-xs font-bold">METRIC</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-lowest rounded-lg">
+<div class="flex flex-col">
+<span class="font-bold text-sm">Render Quality</span>
+<span class="text-xs text-secondary">High-fidelity spatial maps</span>
+</div>
+<div class="bg-primary/5 text-primary px-3 py-1 rounded-md text-xs font-bold">ULTRA</div>
+</div>
+</div>
+</div>
+<!-- Notifications Section -->
+<div class="md:col-span-2 bg-surface-container-low p-8 rounded-xl">
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+<h3 class="font-headline font-bold text-lg">Notifications</h3>
+</div>
+<button class="text-primary text-xs font-bold uppercase tracking-widest">Mute All</button>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between py-4 border-b border-outline-variant/10">
+<div>
+<p class="font-semibold text-sm">Spatial Updates</p>
+<p class="text-xs text-secondary">Alerts when room scans are processed</p>
+</div>
+<div class="w-12 h-6 bg-primary-container rounded-full relative flex items-center px-1">
+<div class="w-4 h-4 bg-white rounded-full translate-x-6"></div>
+</div>
+</div>
+<div class="flex items-center justify-between py-4 border-b border-outline-variant/10">
+<div>
+<p class="font-semibold text-sm">Curation Alerts</p>
+<p class="text-xs text-secondary">Daily suggestions from AI Copilot</p>
+</div>
+<div class="w-12 h-6 bg-surface-container-highest rounded-full relative flex items-center px-1">
+<div class="w-4 h-4 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Account Security Section -->
+<div class="md:col-span-2 bg-surface-container-low p-8 rounded-xl">
+<div class="flex items-center gap-3 mb-8">
+<span class="material-symbols-outlined text-primary" data-icon="security">security</span>
+<h3 class="font-headline font-bold text-lg">Account Security</h3>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="p-4 bg-surface-container-lowest rounded-lg hover:bg-white transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors mb-2" data-icon="key">key</span>
+<p class="font-bold text-sm">Credentials</p>
+<p class="text-[10px] text-secondary">Updated 2m ago</p>
+</div>
+<div class="p-4 bg-surface-container-lowest rounded-lg hover:bg-white transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors mb-2" data-icon="phonelink_lock">phonelink_lock</span>
+<p class="font-bold text-sm">Two-Factor</p>
+<p class="text-[10px] text-primary font-bold">Enabled</p>
+</div>
+<div class="p-4 bg-surface-container-lowest rounded-lg hover:bg-white transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-secondary group-hover:text-primary transition-colors mb-2" data-icon="history">history</span>
+<p class="font-bold text-sm">Login History</p>
+<p class="text-[10px] text-secondary">3 active sessions</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="mt-12 mb-8 flex flex-col items-center gap-4">
+<button class="w-full max-w-xs py-4 bg-gradient-to-r from-primary to-primary-container text-white rounded-xl font-bold tracking-tight active:scale-95 transition-all shadow-xl">
+                Upgrade Membership
+            </button>
+<button class="text-error font-bold text-sm uppercase tracking-widest hover:opacity-70 transition-opacity">
+                Sign Out
+            </button>
+</div>
+</main>
+<!-- Navigation Drawer -->
+<aside class="hidden md:flex fixed left-0 top-0 h-full w-80 bg-slate-50 p-6 flex-col gap-2 shadow-2xl z-40 pt-24">
+<div class="flex items-center gap-4 p-4 mb-6">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Executive User Portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIio8Rg3wWBjYpkzW7aqCnLy2epP_J05DqXrzDOrCzAS9dUJ0K1TYhfOM2sC1Yt6gmI_CUD6BBQipcEb3VmziXmL2geTXzrneyY_2cylec06jgIpcKdzV1OeAjb5h4KtwiQQpLGWx3nuRb9GhaOW7ufK5FMBTcdsKItrveurkfBUske5xCjiJivDbzX2snkyj2Kqh6DqKzOkempBLfu0haxHASPeddcDLxocaVpsR8h1Xv_pc4IGDlAEtM9jFha2_dQh3S_fSr3fQ"/>
+</div>
+<div>
+<p class="font-bold text-teal-800 font-headline">Alexander Voss</p>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest">Premium Tier</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<div class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200/50 rounded-xl transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[20px]" data-icon="deployed_code">deployed_code</span>
+<span class="text-sm font-medium">AR Workspace</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200/50 rounded-xl transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[20px]" data-icon="book_5">book_5</span>
+<span class="text-sm font-medium">Saved Projects</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-teal-700 font-bold bg-white rounded-xl shadow-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="person">person</span>
+<span class="text-sm">Profile</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:bg-slate-200/50 rounded-xl transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</div>
+</nav>
+</aside>
+<!-- Bottom Navigation Bar - Consistent with COMPONENTS_27 -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-end px-4 pb-6 pt-2 bg-white/70 dark:bg-slate-900/80 backdrop-blur-2xl rounded-t-[3rem] border-t-[0.5px] border-white/20 shadow-[0_-10px_40px_rgba(0,0,0,0.04)] md:hidden">
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 active:scale-90 transition-all cubic-bezier(0.34,1.56,0.64,1) hover:text-teal-500 dark:hover:text-teal-300 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="home_app_fill">home_app_fill</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-widest mt-1">Studio</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 active:scale-90 transition-all cubic-bezier(0.34,1.56,0.64,1) hover:text-teal-500 dark:hover:text-teal-300 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="vibration">vibration</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-widest mt-1">Library</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 active:scale-90 transition-all cubic-bezier(0.34,1.56,0.64,1) hover:text-teal-500 dark:hover:text-teal-300 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="view_in_ar">view_in_ar</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-widest mt-1">AR View</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 active:scale-90 transition-all cubic-bezier(0.34,1.56,0.64,1) hover:text-teal-500 dark:hover:text-teal-300 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-widest mt-1">Catalog</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-gradient-to-br from-teal-600 to-teal-500 text-white rounded-full p-3 shadow-lg scale-110 -translate-y-2 active:scale-90 transition-all cubic-bezier(0.34,1.56,0.64,1)">
+<span class="material-symbols-outlined" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-widest mt-1">Profile</span>
+</div>
+</nav>
+
+```</body></html>

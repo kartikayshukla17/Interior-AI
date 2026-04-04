@@ -68,10 +68,12 @@ struct PremiumConversionView: View {
                     .buttonStyle(ScaleButtonStyle())
 
                     Button {
-                        // Receipt handling — placeholder
                         UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                        if let url = URL(string: "itms-apps://apps.apple.com/account/subscriptions") {
+                            UIApplication.shared.open(url)
+                        }
                     } label: {
-                        Text("View Receipt")
+                        Text("Manage Subscription")
                             .font(.labelFont(15))
                             .foregroundStyle(.textSecondary)
                     }

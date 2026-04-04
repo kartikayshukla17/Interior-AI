@@ -33,6 +33,7 @@ final class ARScanViewModel {
     var guidanceIndex: Int = 0
     var capturedImage: UIImage?           // real frame captured at scan completion
     var motionState: ARMotionState = .stable
+    var isPointingDown: Bool = false
 
     // MARK: - AR session (exposed for ARCameraView)
 
@@ -48,8 +49,8 @@ final class ARScanViewModel {
             scanState: .detectingFloor
         ),
         GuidanceStep(
-            sfSymbol: "iphone.and.arrow.forward",
-            text: "Move slowly left and right\nto capture all walls",
+            sfSymbol: "arrow.clockwise",
+            text: "Rotate slowly in place —\ncomplete a full 360° sweep",
             scanState: .scanningWalls
         ),
         GuidanceStep(
@@ -81,6 +82,12 @@ final class ARScanViewModel {
     private var hasDetectedFloor = false
     private var detectedWallCount = 0
     private var totalPlaneAreaM2: Double = 0
+
+    // 360° rotation tracking (wall scan step)
+    private(set) var cumulativeYaw: Float = 0   // radians accumulated during wall scan
+    private var isWallScanComplete = false
+    /// 0.0–1.0 fraction of a full 360° sweep completed.
+    var yawProgress: Double { min(Double(abs(cumulativeYaw)) / (2 * .pi), 1.0) }
     /// Small time bonus so the ring never appears completely stuck (max 0.15)
     private var timeBonusProgress: Double = 0
 
@@ -88,32 +95,24 @@ final class ARScanViewModel {
     private var lastLightError: Date?
     private static let lightErrorCooldown: TimeInterval = 6
 
-    // MARK: - Camera preview (called on tab appear, before "Start")
+    // MARK: - Permission check (called on tab appear, before "Start")
 
+    /// Checks hardware support and camera permission so the idle screen can
+    /// show the right state. Does NOT start the AR session — that only happens
+    /// when the user taps "Start Scan".
     func prepareCamera() {
         guard ARWorldTrackingConfiguration.isSupported else {
             state = .deviceNotSupported
             return
         }
-        requestCameraPermissionThenStart()
-    }
-
-    private func requestCameraPermissionThenStart() {
         switch AVCaptureDevice.authorizationStatus(for: .video) {
         case .authorized:
-            wireSessionCallbacks()
-            sessionManager.start()
+            break // ready — session starts on "Start Scan"
 
         case .notDetermined:
-            // First launch — show the system dialog, then start if granted
             AVCaptureDevice.requestAccess(for: .video) { [weak self] granted in
                 DispatchQueue.main.async {
-                    if granted {
-                        self?.wireSessionCallbacks()
-                        self?.sessionManager.start()
-                    } else {
-                        self?.state = .permissionDenied
-                    }
+                    if !granted { self?.state = .permissionDenied }
                 }
             }
 
@@ -178,6 +177,13 @@ final class ARScanViewModel {
         sessionManager.pause()
     }
 
+    /// Lets the user end the scan early once baseline coverage is established.
+    func manualFinish() {
+        guard state.isActiveScanning else { return }
+        progressTimer?.invalidate()
+        finishScanning()
+    }
+
     // MARK: - Error handling
 
     func triggerEnvironmentError(_ error: AREnvironmentError) {
@@ -220,6 +226,12 @@ final class ARScanViewModel {
         }
         sessionManager.onMotionUpdate = { [weak self] motionState in
             self?.motionState = motionState
+        }
+        sessionManager.onCameraDirectionChanged = { [weak self] isDown in
+            self?.isPointingDown = isDown
+        }
+        sessionManager.onYawDelta = { [weak self] delta in
+            self?.handleYawDelta(delta)
         }
         sessionManager.onMetricsUpdate = { [weak self] distanceM, wallHeightM in
             guard let self, self.state.isActiveScanning else { return }
@@ -287,6 +299,17 @@ final class ARScanViewModel {
         recalculatePlaneProgress()
     }
 
+    private func handleYawDelta(_ delta: Float) {
+        // Only accumulate during the wall-scanning step
+        guard case .scanningWalls = state, !isWallScanComplete else { return }
+        cumulativeYaw += delta
+        // Auto-advance when a full 360° is swept
+        if abs(cumulativeYaw) >= 2 * .pi {
+            isWallScanComplete = true
+            advanceToGuidanceStep(.capturingCorners)
+        }
+    }
+
     /// Called from both didAdd and the metrics timer. Derives progress + guidance from real plane data.
     private func recalculatePlaneProgress() {
         let planes = sessionManager.detectedPlanes
@@ -322,10 +345,10 @@ final class ARScanViewModel {
         if floorJustFound {
             advanceToGuidanceStep(.scanningWalls)
         }
-        if detectedWallCount >= 2 && guidanceIndex < 2 {
+        if isWallScanComplete && detectedWallCount >= 2 && guidanceIndex < 2 {
             advanceToGuidanceStep(.capturingCorners)
         }
-        if detectedWallCount >= 3 && guidanceIndex < 3 {
+        if isWallScanComplete && detectedWallCount >= 3 && guidanceIndex < 3 {
             advanceToGuidanceStep(.scanningCeiling)
         }
         if planeProgress >= 0.70 && guidanceIndex < 4 {
@@ -346,6 +369,8 @@ final class ARScanViewModel {
         detectedWallCount = 0
         totalPlaneAreaM2 = 0
         timeBonusProgress = 0
+        cumulativeYaw = 0
+        isWallScanComplete = false
 
         withAnimation(AppAnimation.spring) { state = guidanceSteps[0].scanState }
 

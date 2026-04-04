@@ -64,6 +64,7 @@ struct ARScanView: View {
         HStack {
             Button {
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                withAnimation(AppAnimation.spring) { router.selectedTab = .library }
             } label: {
                 Image(systemName: "line.3.horizontal")
                     .font(.system(size: 18, weight: .regular))
@@ -250,8 +251,16 @@ private struct ARActiveScanView: View {
                 .opacity(isMoving ? 0 : 1)
                 .animation(AppAnimation.standard, value: isMoving)
 
-            // Layer 2: Directional motion trail — visible only while moving
-            ARDirectionalTrailView(motionState: vm.motionState)
+            // Layer 2: Directional motion trail — centered in the camera viewport,
+            // below the Dynamic Island / nav bar area and above the bottom HUD.
+            VStack(spacing: 0) {
+                Spacer().frame(height: 130) // clears Dynamic Island + nav bar
+                Spacer()
+                ARDirectionalTrailView(motionState: vm.motionState)
+                Spacer()
+                Spacer().frame(height: 220) // clears bottom HUD (ring + pill + card)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
 
             // Layer 3: Freeze overlay — visible only when too fast
             ARFreezeOverlay(motionState: vm.motionState)
@@ -279,6 +288,12 @@ private struct ARActiveScanView: View {
 
                 Spacer()
 
+                if vm.scanProgress > 0.3 {
+                    shutterButton
+                        .transition(.scale.combined(with: .opacity))
+                    Spacer().frame(height: 12)
+                }
+
                 cancelButton
                     .padding(.bottom, 110)
             }
@@ -288,8 +303,9 @@ private struct ARActiveScanView: View {
     // MARK: Status pill
 
     private var statusPillLabel: String {
-        if isTooFast { return "SLOW DOWN" }
-        if isMoving  { return "SCANNING…" }
+        if isTooFast          { return "SLOW DOWN" }
+        if vm.isPointingDown  { return "LOOK UP" }
+        if isMoving           { return "SCANNING…" }
         return vm.state.guidanceLabel
     }
 
@@ -331,8 +347,13 @@ private struct ARActiveScanView: View {
 
             HStack {
                 Spacer()
-                metricBadge(label: "WALL HT",
-                            value: String(format: "%.2f m", vm.metrics.wallHeightM))
+                if case .scanningWalls = vm.state {
+                    metricBadge(label: "ROTATION",
+                                value: "\(Int(vm.yawProgress * 360))°")
+                } else {
+                    metricBadge(label: "WALL HT",
+                                value: String(format: "%.2f m", vm.metrics.wallHeightM))
+                }
             }
         }
         .padding(.horizontal, 20)
@@ -347,6 +368,17 @@ private struct ARActiveScanView: View {
                     .foregroundStyle(Color(hex: "#BA1A1A"))
 
                 Text("Hold still — fast movement\ninterrupts the scan")
+                    .font(.captionFont(13))
+                    .foregroundStyle(.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else if vm.isPointingDown {
+                // Camera is aimed at the floor — redirect user
+                Image(systemName: "arrow.up.forward")
+                    .font(.system(size: 22, weight: .light))
+                    .foregroundStyle(Color.accent)
+
+                Text("Raise the camera and\npoint at the walls")
                     .font(.captionFont(13))
                     .foregroundStyle(.textSecondary)
                     .multilineTextAlignment(.center)
@@ -408,6 +440,7 @@ private struct ARActiveScanView: View {
     private var shutterButton: some View {
         Button {
             UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
+            vm.manualFinish()
         } label: {
             ZStack {
                 Circle()

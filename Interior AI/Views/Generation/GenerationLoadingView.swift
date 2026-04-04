@@ -10,8 +10,6 @@ struct GenerationLoadingView: View {
 
     @State private var generationVM: GenerationViewModel?
     @State private var hasStarted = false
-    @State private var navigateToResults = false
-    @State private var completedRoom: Room?
     @State private var currentTipIndex = 0
 
     private let tips = [
@@ -50,11 +48,6 @@ struct GenerationLoadingView: View {
             }
         }
         .navigationBarHidden(true)
-        .navigationDestination(isPresented: $navigateToResults) {
-            if let room = completedRoom {
-                ResultsView(room: room)
-            }
-        }
         .onAppear {
             guard !hasStarted else { return }
             hasStarted = true
@@ -77,8 +70,7 @@ struct GenerationLoadingView: View {
                     isPro: isPro
                 )
                 if let room = vm.completedRoom {
-                    completedRoom = room
-                    navigateToResults = true
+                    router.push(.results(room: room))
                 } else if case .failed(let msg) = vm.phase {
                     appState.showToast(msg, isError: true)
                     router.pop()

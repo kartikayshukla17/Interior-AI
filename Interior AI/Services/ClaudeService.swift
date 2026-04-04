@@ -1,5 +1,8 @@
 import Foundation
 
+/// Uses Groq's free vision API (llama-3.2-11b-vision-preview) to extract
+/// furniture items from a generated room image.
+/// Groq API is OpenAI-compatible. Free tier: 30 req/min, 14,400 req/day.
 class ClaudeService {
 
     private let session: URLSession
@@ -11,27 +14,26 @@ class ClaudeService {
     // MARK: - Extract Furniture Items
 
     func extractFurnitureItems(imageURL: URL) async throws -> [FurnitureItem] {
-        let url = URL(string: "\(Constants.Claude.baseURL)/messages")!
+        let url = URL(string: "\(Constants.Groq.baseURL)/chat/completions")!
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
-        request.setValue("", forHTTPHeaderField: "x-api-key")
+        request.setValue("Bearer \(Secrets.groqAPIKey)", forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.setValue("2023-06-01", forHTTPHeaderField: "anthropic-version")
 
         let body: [String: Any] = [
-            "model": Constants.Claude.model,
-            "max_tokens": Constants.Claude.maxTokens,
-            "system": systemPrompt,
+            "model": Constants.Groq.model,
+            "max_tokens": Constants.Groq.maxTokens,
             "messages": [
+                [
+                    "role": "system",
+                    "content": systemPrompt
+                ],
                 [
                     "role": "user",
                     "content": [
                         [
-                            "type": "image",
-                            "source": [
-                                "type": "url",
-                                "url": imageURL.absoluteString
-                            ]
+                            "type": "image_url",
+                            "image_url": ["url": imageURL.absoluteString]
                         ],
                         [
                             "type": "text",
@@ -46,8 +48,8 @@ class ClaudeService {
         let (data, response) = try await session.data(for: request)
         try validate(response: response, data: data)
 
-        let claudeResponse = try JSONDecoder().decode(ClaudeResponse.self, from: data)
-        let text = claudeResponse.content.first?.text ?? ""
+        let groqResponse = try JSONDecoder().decode(GroqResponse.self, from: data)
+        let text = groqResponse.choices.first?.message.content ?? ""
         return try parseItems(from: text)
     }
 
@@ -72,10 +74,10 @@ class ClaudeService {
     private func parseItems(from text: String) throws -> [FurnitureItem] {
         let jsonText = extractJSONArray(from: text)
         guard let data = jsonText.data(using: .utf8) else {
-            throw AppError.parseError("Claude response could not be encoded")
+            throw AppError.parseError("Groq response could not be encoded")
         }
 
-        let rawItems = try JSONDecoder().decode([ClaudeItemRaw].self, from: data)
+        let rawItems = try JSONDecoder().decode([GroqItemRaw].self, from: data)
         return rawItems.map { raw in
             FurnitureItem(
                 label: raw.label,
@@ -99,22 +101,24 @@ class ClaudeService {
         guard let http = response as? HTTPURLResponse else { throw AppError.networkError }
         guard (200..<300).contains(http.statusCode) else {
             let message = String(data: data, encoding: .utf8) ?? "Unknown error"
-            throw AppError.apiError("Claude: \(http.statusCode) — \(message)")
+            throw AppError.apiError("Groq: \(http.statusCode) — \(message)")
         }
     }
 }
 
 // MARK: - Response Decodables
 
-private struct ClaudeResponse: Decodable {
-    let content: [ClaudeContent]
-    struct ClaudeContent: Decodable {
-        let type: String
-        let text: String?
+private struct GroqResponse: Decodable {
+    let choices: [Choice]
+    struct Choice: Decodable {
+        let message: Message
+    }
+    struct Message: Decodable {
+        let content: String
     }
 }
 
-private struct ClaudeItemRaw: Decodable {
+private struct GroqItemRaw: Decodable {
     let label: String
     let x: Double
     let y: Double

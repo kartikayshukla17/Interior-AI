@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Projects Library | The Spatial Atelier</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-highest": "#e2e2e4",
+              "primary-container": "#008080",
+              "on-primary-fixed-variant": "#004f4f",
+              "on-surface-variant": "#3e4949",
+              "on-surface": "#1a1c1d",
+              "on-primary-fixed": "#002020",
+              "on-error-container": "#93000a",
+              "on-error": "#ffffff",
+              "on-primary-container": "#e3fffe",
+              "surface-bright": "#f9f9fb",
+              "outline": "#6e7979",
+              "secondary-fixed-dim": "#c8c6c8",
+              "secondary": "#5f5e60",
+              "inverse-surface": "#2f3132",
+              "surface-tint": "#006a6a",
+              "on-background": "#1a1c1d",
+              "on-secondary-fixed": "#1b1b1d",
+              "surface-variant": "#e2e2e4",
+              "inverse-on-surface": "#f0f0f2",
+              "secondary-fixed": "#e4e2e4",
+              "primary": "#006565",
+              "on-secondary": "#ffffff",
+              "inverse-primary": "#76d6d5",
+              "on-primary": "#ffffff",
+              "surface-container-high": "#e8e8ea",
+              "surface": "#f9f9fb",
+              "primary-fixed-dim": "#76d6d5",
+              "on-tertiary-fixed-variant": "#004493",
+              "on-tertiary": "#ffffff",
+              "tertiary-container": "#006ee7",
+              "tertiary": "#0057b8",
+              "surface-container": "#eeeef0",
+              "error": "#ba1a1a",
+              "on-secondary-container": "#636264",
+              "error-container": "#ffdad6",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-low": "#f3f3f5",
+              "on-tertiary-fixed": "#001a41",
+              "primary-fixed": "#93f2f2",
+              "surface-dim": "#d9dadc",
+              "on-secondary-container": "#636264",
+              "background": "#f9f9fb",
+              "on-tertiary-container": "#f9f9ff",
+              "outline-variant": "#bdc9c8",
+              "tertiary-fixed": "#d8e2ff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "manrope": ["Manrope"],
+              "inter": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(25px);
+        border: 0.5px solid rgba(255, 255, 255, 0.2);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface font-body text-on-surface min-h-screen pb-32">
+<!-- TopAppBar (Consistent with COMPONENTS_27) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl shadow-[0_20px_40px_-5px_rgba(26,28,29,0.05)]">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-teal-600 dark:text-teal-400 active:scale-95 transition-transform duration-200">menu</button>
+<h1 class="font-manrope font-black text-teal-700 dark:text-teal-500 tracking-tighter text-lg">The Spatial Atelier</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden active:scale-95 transition-transform duration-200">
+<img class="w-full h-full object-cover" data-alt="Executive user portrait for Alexander Voss" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSBkWFJ5ZIkZgjtaMwLLQIpNkGBU1hWM6tFz7QP7oXFl1Jc6eYNDPGFa0WrIm_rpJ3vfSuHdgSjk64aPHSDiy1LMXsnb7pbHLrz0gEu18rwMxAD9yNgCgjwCaDxAT817G-dKPGNfsoAlqZKBNi3ngNsL2o-MmyHtIx8f7F-cvjC3d-Xu216uFlO7XYTFW6pm8ZxscW7FLV_9aN0tGEmzty5dgYKCM85qA9PqylxyWrUiQ2XEau1x_ctnZb2QjKZxLk9LwuzARHpNs"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 px-6 md:px-12 max-w-7xl mx-auto">
+<!-- Editorial Header Section -->
+<section class="mb-12 mt-8">
+<span class="font-label text-[10px] uppercase tracking-[0.2em] font-bold text-primary mb-2 block">Curated Collection</span>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<h2 class="font-headline text-4xl md:text-5xl font-extrabold tracking-tight text-on-surface max-w-md">
+                    Projects Library
+                </h2>
+<p class="font-body text-on-surface-variant max-w-xs text-sm leading-relaxed">
+                    Manage your spatial evolutions and archived interior concepts in one unified atelier.
+                </p>
+</div>
+</section>
+<!-- Filter Chips Section -->
+<section class="flex flex-wrap gap-3 mb-12">
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-label text-xs font-semibold tracking-wide shadow-lg shadow-primary/20 active:scale-95 transition-all">All Projects</button>
+<button class="bg-surface-container-high text-on-surface-variant px-6 py-2.5 rounded-full font-label text-xs font-semibold tracking-wide hover:bg-surface-container-highest transition-colors active:scale-95">Active</button>
+<button class="bg-surface-container-high text-on-surface-variant px-6 py-2.5 rounded-full font-label text-xs font-semibold tracking-wide hover:bg-surface-container-highest transition-colors active:scale-95">Archived</button>
+<div class="w-px h-8 bg-outline-variant/30 self-center mx-2 hidden md:block"></div>
+<button class="bg-surface-container-low text-on-surface-variant px-6 py-2.5 rounded-full font-label text-xs font-semibold tracking-wide border border-outline-variant/10 hover:bg-surface-container-high transition-colors active:scale-95">Living Room</button>
+<button class="bg-surface-container-low text-on-surface-variant px-6 py-2.5 rounded-full font-label text-xs font-semibold tracking-wide border border-outline-variant/10 hover:bg-surface-container-high transition-colors active:scale-95">Bedroom</button>
+<button class="bg-surface-container-low text-on-surface-variant px-6 py-2.5 rounded-full font-label text-xs font-semibold tracking-wide border border-outline-variant/10 hover:bg-surface-container-high transition-colors active:scale-95">Workspace</button>
+</section>
+<!-- Projects Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1: Living Room v.2 -->
+<div class="group relative bg-surface-container-low rounded-lg overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Modern minimalist living room interior with green accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIbpkTKizmst-5g2IGWEa9idzXNz78_5M0GwNB_hKxyt1zFfThOFGcSaOYqfRadQjON9E7rRy9616iFGSLxBICu0e8-76l6_KiCxxpvsp6KmIiPemQiIhSC_5otDJ-Yue_cvI7vmmn-q8c3OQ20i_oABh50ueYmhW80srJu2LMNPn2HbNRF225pwcruWpmbADQ_YwljpFedGFwGqotg_17x5hfjXi8Xnk2k4XBN5yNvJMMHxUKLRJol2NyRTkZS8U2upMA_p8u_e0"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label text-[10px] font-bold uppercase tracking-wider text-on-surface">Active</span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline text-xl font-bold text-on-surface mb-1">Living Room v.2</h3>
+<p class="font-label text-xs text-on-surface-variant">Modified Oct 12, 2023</p>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">more_vert</button>
+</div>
+<div class="mt-auto pt-6 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label text-[10px] uppercase tracking-tighter text-outline font-medium">Budget Est.</span>
+<span class="font-headline font-bold text-primary">$12,450.00</span>
+</div>
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-highest flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Team member portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0yVoRHwcmeBNKljysl0Df5P6LTnqRevhL_k3hCkjXxCEaCF4GBJKfY0zeKaQXIA2sIobMJ3LPsQHWoFI7f81u8uQ2EQ5zhGc-CZohs89R1XXRxrYyZ7zZ1n4slMbOREQ-qYM_PyL0jVD932--mKLKi-Pef3NdbxjyJUn1BD7aGwHdeJbcxSt2BOAfOMn738-KymMMF73eUC4qtqqyhhpm6fyVzR8ui0OzfNu9T9SAzEH-S-Yz9TRSoArzzzXROVVLXZHSJu9KApI"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-primary-container text-[10px] flex items-center justify-center font-bold text-on-primary-container">
+                                +3
+                            </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Master Bedroom -->
+<div class="group relative bg-surface-container-low rounded-lg overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Sophisticated master bedroom with neutral tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATmR8ZbO4hPwCo7yL5-1e_NPK3-dlE_hl2DR-G3APC0aAw2eBK0CSV1PjAfdagtSxr9C5-Zd9Z84dWEhJU5yj5oUcA7Lmi_ZaCgjd9Ju72p9Dl6AJG0XVgtkplpPbdIVqnTRrfXP96Z1gUwHfuLwbgdV3xqlREUbwhz_3q6va5bpKU0FKzM6BsPucBXN5TaK1amNpbsQILG_mBAk9_Hu-SaafgafxDJoVaN7-MgOHHSCSHfqAVbGLLgPSWkITFRSaEpEBmwQ-LYU0"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label text-[10px] font-bold uppercase tracking-wider text-on-surface">Active</span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline text-xl font-bold text-on-surface mb-1">Master Bedroom</h3>
+<p class="font-label text-xs text-on-surface-variant">Modified Sep 28, 2023</p>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">more_vert</button>
+</div>
+<div class="mt-auto pt-6 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label text-[10px] uppercase tracking-tighter text-outline font-medium">Budget Est.</span>
+<span class="font-headline font-bold text-primary">$8,200.00</span>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-highest flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdoxYoxbUyqFY3ZkFgOmKBmy0zflMKpGetj47bb7kmr7JjWkUVrhmlRMKsDDSfnywB3kahGSaPHJoGdNw9yV9GZOWiL3g8vtK1UM1pRAV4TJoH7lr3V0RGodxcAPtOVC01cLZjrrpconUcAIz8az-3TjgSpQHu8-bJujJmdM7Vr2l0B9-3_u1k1PZwvmlYynkiP55HJuljK1oUixQrhUNxJh0-TWiWo_YoCZz9fF0MKJC9lk4lrhkB70OVK2Y7LyKnIEmaxD8EhgU"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3: Urban Loft Study (Archived) -->
+<div class="group relative bg-surface-container-low rounded-lg overflow-hidden shadow-sm opacity-80 hover:opacity-100 transition-all duration-500 flex flex-col">
+<div class="relative aspect-[4/3] overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-700">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Industrial style urban loft study area" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBExfvWe4FHhjwTBTEvgwWiEoguYbOsBy2K_jOFNf9QjzgDNUPzrMqp2cqwTS1J7Q4BRA_o5asXkKSMm1Ifn5XIVNMGIBwqzHru7hliwNkVnMjtjXPypzMgpeE4VQXTGS3kpUxR6YkWdArLUksq11VF7DpjvjswdsYN6OCm8rC6_WYzAqoVG_LecVfhZYmga_XLehbQjU2JT0NtQdOTaF4CRMg9aDyn0eO2DC48ux0fuqjZvEcX7Tc8b-il8BQJM3UYzVMcL2q0-M"/>
+<div class="absolute top-4 left-4 bg-surface-container-highest/90 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[12px]">archive</span>
+<span class="font-label text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Archived</span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline text-xl font-bold text-on-surface mb-1">Urban Loft Study</h3>
+<p class="font-label text-xs text-on-surface-variant">Archived Aug 15, 2023</p>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">more_vert</button>
+</div>
+<div class="mt-auto pt-6 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label text-[10px] uppercase tracking-tighter text-outline font-medium">Final Cost</span>
+<span class="font-headline font-bold text-secondary">$5,100.00</span>
+</div>
+<span class="material-symbols-outlined text-outline-variant">inventory_2</span>
+</div>
+</div>
+</div>
+<!-- Card 4: Outdoor Deck v.1 -->
+<div class="group relative bg-surface-container-low rounded-lg overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col">
+<div class="relative aspect-[4/3] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="Luxury outdoor wooden deck with patio furniture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYp7jTHSv2ZQk4XAeRNIsLeclUwXot4bD_bQu5B-2KnXBiTeBgvuy-GBf3UuIyUX15N0Ywu-wzAUOlGmOTOgPGLtA0EqHEL2GjEcYA60FtbL4OE_2toS8wVMhiO_IdyUjSFUs6GLRt3ocHHPnuyEoZW05DwWBQdQ0Nle-UdoKrzllDNo7upUN5rkL6-7dcVfP4eplWAHOu6tP0kWn3fwcpoKC596kjLx6wUzDKT43OnR1QgNhu0ZB_k7e3TDEDO-Q7aLuh2PEf95s"/>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label text-[10px] font-bold uppercase tracking-wider text-on-surface">Active</span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline text-xl font-bold text-on-surface mb-1">Outdoor Deck v.1</h3>
+<p class="font-label text-xs text-on-surface-variant">Modified Jul 04, 2023</p>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">more_vert</button>
+</div>
+<div class="mt-auto pt-6 flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label text-[10px] uppercase tracking-tighter text-outline font-medium">Budget Est.</span>
+<span class="font-headline font-bold text-primary">$18,900.00</span>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-white bg-surface-container-highest flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User avatar 2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCb3XNMKcoVjNRxbiUMg-CjE26dHPtTjXLxAiDTtAlwz43hrjnh28yregstRVvFXr8m3sd6RtocpixesolK8fdEClYp6kdaAu7yS1yUXGl72LDviaJSk1Cfg_abaDRrezih_sq9wklRTvIyhr_ZzMpu-_fPuc9zqvsKmY80c4aXhVwH9WDedBwU-XCcIMmGId51LZzt5-CoIIh_-D4YF8FZs1DzcuGxAq2GwBd2zz06WWvCyIWWoA9ODXV_v4fGrg8RjZUmT-EIxjc"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State Concept Placeholder -->
+<div class="border-2 border-dashed border-outline-variant/30 rounded-lg flex flex-col items-center justify-center p-12 text-center group cursor-pointer hover:bg-surface-container-low/50 transition-colors">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">add_circle</span>
+</div>
+<h3 class="font-headline font-bold text-on-surface mb-2">New Room Concept</h3>
+<p class="font-body text-xs text-on-surface-variant">Start a fresh scan or upload<br/>architectural blueprints.</p>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-32 right-8 z-50 flex items-center gap-3 bg-gradient-to-br from-primary to-primary-container text-on-primary px-8 py-5 rounded-full shadow-[0_20px_40px_rgba(0,101,101,0.3)] active:scale-90 transition-all duration-300 ease-out group">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">add_a_photo</span>
+<span class="font-headline font-extrabold tracking-tight">New Scan</span>
+</button>
+<!-- BottomNavBar (Consistent with COMPONENTS_27) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-end px-4 pb-6 pt-2 bg-white/70 dark:bg-slate-900/80 backdrop-blur-2xl rounded-t-[3rem] border-t-[0.5px] border-white/20 shadow-[0_-10px_40px_rgba(0,0,0,0.04)]">
+<!-- Studio Tab -->
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-teal-500 dark:hover:text-teal-300 active:scale-90 transition-all cubic-bezier(0.34,1.56,0.64,1) cursor-pointer">
+<span class="material-symbols-outlined">home_app_fill</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-widest mt-1">Studio</span>
+</div>
+<!-- Library Tab (ACTIVE) -->
+<div class="flex flex-col items-center justify-center bg-gradient-to-br from-teal-600 to-teal-500 text-white rounded-full p-3 shadow-lg scale-110 -translate-y-2 active:scale-90 transition-all cubic-bezier(0.34,1.56,0.64,1) cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">vibration</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-widest mt-1">Library</span>
+</div>
+<!-- AR View Tab -->
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-teal-500 dark:hover:text-teal-300 active:scale-90 transition-all cubic-bezier(0.34,1.56,0.64,1) cursor-pointer">
+<span class="material-symbols-outlined">view_in_ar</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-widest mt-1">AR View</span>
+</div>
+<!-- Catalog Tab -->
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-teal-500 dark:hover:text-teal-300 active:scale-90 transition-all cubic-bezier(0.34,1.56,0.64,1) cursor-pointer">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-widest mt-1">Catalog</span>
+</div>
+<!-- Profile Tab -->
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-teal-500 dark:hover:text-teal-300 active:scale-90 transition-all cubic-bezier(0.34,1.56,0.64,1) cursor-pointer">
+<span class="material-symbols-outlined">person</span>
+<span class="font-inter text-[10px] font-medium uppercase tracking-widest mt-1">Profile</span>
+</div>
+</nav>
+</body></html>

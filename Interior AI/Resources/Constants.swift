@@ -11,10 +11,10 @@ enum Constants {
         static let strength: Double = 0.65
     }
 
-    // MARK: - Claude
-    enum Claude {
-        static let baseURL = "https://api.anthropic.com/v1"
-        static let model = "claude-sonnet-4-6"
+    // MARK: - Groq (free vision API, replaces Claude for furniture tagging)
+    enum Groq {
+        static let baseURL = "https://api.groq.com/openai/v1"
+        static let model = "meta-llama/llama-4-scout-17b-16e-instruct"
         static let maxTokens = 1024
     }
 

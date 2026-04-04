@@ -38,12 +38,21 @@ class ProductViewModel {
 
         isLoading = true
 
-        let query = "\(item.label) \(style.rawValue) style furniture"
+        let label = item.label.lowercased()
+        let isFurniture = label.contains(anyOf: "sofa", "couch", "chair", "bed", "table",
+                                                 "desk", "shelf", "shelving", "wardrobe",
+                                                 "dresser", "cabinet", "sideboard", "bench")
+        let wayfairQuery = "\(item.label) \(style.rawValue)"
+        let amazonQuery  = "\(item.label) \(style.rawValue)"
 
-        async let amazonResults = (try? amazonService.searchProducts(query: query)) ?? []
-        async let wayfairResults = (try? wayfairService.searchProducts(query: query)) ?? []
+        // Furniture → Wayfair only (better catalog, no rate limit risk)
+        // Accessories → both in parallel
+        async let wayfairResults = (try? wayfairService.searchProducts(query: wayfairQuery)) ?? []
+        async let amazonResults  = isFurniture
+            ? [Product]()
+            : (try? amazonService.searchProducts(query: amazonQuery)) ?? []
 
-        let allProducts = await amazonResults + wayfairResults
+        let allProducts = await wayfairResults + amazonResults
         let sorted = allProducts.sorted { $0.priceUSD < $1.priceUSD }
 
         cacheManager.store(products: sorted, for: item.id)

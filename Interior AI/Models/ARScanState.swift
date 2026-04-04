@@ -165,6 +165,40 @@ extension CGVector {
     }
 }
 
+// MARK: - Lighting Condition
+
+enum LightingCondition: Equatable {
+    case daylight   // 06:00–18:59
+    case evening    // 19:00–21:59
+    case night      // 22:00–05:59
+
+    var label: String {
+        switch self {
+        case .daylight: return "Daylight"
+        case .evening:  return "Evening"
+        case .night:    return "Night"
+        }
+    }
+
+    var sfSymbol: String {
+        switch self {
+        case .daylight: return "sun.max.fill"
+        case .evening:  return "sunset.fill"
+        case .night:    return "moon.stars.fill"
+        }
+    }
+
+    /// Derives lighting condition from ARKit's measured ambient intensity (lumens).
+    /// ~1000 lm = average room, ~2500+ lm = bright daylight, <500 lm = dim/night.
+    static func fromAmbientIntensity(_ intensity: Double) -> LightingCondition {
+        switch intensity {
+        case 2000...: return .daylight
+        case 700..<2000: return .evening
+        default: return .night
+        }
+    }
+}
+
 // MARK: - Room Scan Summary
 
 struct RoomScanSummary: Equatable {
@@ -173,6 +207,7 @@ struct RoomScanSummary: Equatable {
     let ceilingHeightM: Double
     let wallCount: Int
     let qualityScore: Int // 0–100
+    let lightingCondition: LightingCondition
 
     var areaM2: Double { widthM * depthM }
 

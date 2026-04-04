@@ -20,10 +20,17 @@ final class ARSessionManager: NSObject {
     var onMotionUpdate: ((ARMotionState) -> Void)?    // fires every frame
     /// Real distance (camera → nearest plane, metres) + tallest wall height. Throttled to ~10 Hz.
     var onMetricsUpdate: ((_ distanceM: Double, _ wallHeightM: Double) -> Void)?
+    /// Fires only when pointing-down state changes (pitch < –0.5 rad ≈ –29°).
+    var onCameraDirectionChanged: ((Bool) -> Void)?   // isPointingDown
+    /// Fires every frame with the signed yaw delta (radians). Wrap-around corrected.
+    var onYawDelta: ((Float) -> Void)?
 
     // MARK: - Detected plane anchors
 
     private(set) var detectedPlanes: [ARPlaneAnchor] = []
+
+    /// Last measured ARKit ambient intensity (lm). Default 1000 = average indoor light.
+    private var lastAmbientIntensity: Double = 1000
 
     // MARK: - Motion tracking
 
@@ -31,6 +38,7 @@ final class ARSessionManager: NSObject {
     private var lastCameraEuler: simd_float3?
     /// Smoothed speed (exponential moving average) so the ring doesn't jitter.
     private var smoothedSpeed: Float = 0
+    private var wasPointingDown: Bool = false
     private static let speedAlpha: Float = 0.25   // EMA weight
     private static let stableThreshold: Float  = 0.006
     private static let tooFastThreshold: Float = 0.020
@@ -52,6 +60,7 @@ final class ARSessionManager: NSObject {
         lastCameraEuler = nil
         smoothedSpeed = 0
         frameCounter = 0
+        wasPointingDown = false
     }
 
     func pause() {
@@ -98,7 +107,8 @@ final class ARSessionManager: NSObject {
             depthM: rawD.rounded(toPlaces: 1),
             ceilingHeightM: ceilingH.rounded(toPlaces: 1),
             wallCount: vertical.count,
-            qualityScore: quality
+            qualityScore: quality,
+            lightingCondition: .fromAmbientIntensity(lastAmbientIntensity)
         )
     }
 }
@@ -116,6 +126,7 @@ extension ARSessionManager: ARSessionDelegate {
     func session(_ session: ARSession, didUpdate frame: ARFrame) {
         // ── Light level ──────────────────────────────────────────────────────
         if let estimate = frame.lightEstimate {
+            lastAmbientIntensity = estimate.ambientIntensity
             DispatchQueue.main.async { [weak self] in
                 self?.onLightLevelChanged?(estimate.ambientIntensity)
             }
@@ -128,12 +139,31 @@ extension ARSessionManager: ARSessionDelegate {
                                        transform.columns.3.z)
         let currentEuler = frame.camera.eulerAngles // pitch, yaw, roll
 
+        // ── Camera direction (pointing down check) ────────────────────────────
+        // eulerAngles.x is pitch: 0 = horizontal, -π/2 = straight down.
+        // Fire only on state change to avoid spamming the VM.
+        let isPointingDown = currentEuler.x < -0.5  // below ~–29°
+        if isPointingDown != wasPointingDown {
+            wasPointingDown = isPointingDown
+            DispatchQueue.main.async { [weak self] in
+                self?.onCameraDirectionChanged?(isPointingDown)
+            }
+        }
+
         defer {
             lastCameraPosition = currentPos
             lastCameraEuler    = currentEuler
         }
 
         guard let lastPos = lastCameraPosition, let lastEuler = lastCameraEuler else { return }
+
+        // ── Yaw delta (wrap-corrected) ────────────────────────────────────────
+        var yawDelta = currentEuler.y - lastEuler.y
+        if yawDelta >  .pi { yawDelta -= 2 * .pi }
+        if yawDelta < -.pi { yawDelta += 2 * .pi }
+        DispatchQueue.main.async { [weak self] in
+            self?.onYawDelta?(yawDelta)
+        }
 
         // Translation delta (metres per frame, ~60 fps)
         let translationDelta = simd_length(currentPos - lastPos)
